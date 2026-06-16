@@ -1,0 +1,25 @@
+<html>
+    <head>
+        <body>
+            <table>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Published_year</th>
+                    <th>ISBN</th>
+                </tr>
+                {% for book in book%}
+                <tr>
+                    <td>{{book.title}}</td>
+                    <td>{{book.author}}</td>
+                    <td>{{book.published_year}}</td>
+                    <td>{{book.isbn}}</td>
+                    <td>
+                        <a href="{% url "bookedit" book.id %}">Edit</a>
+                        <a href="{%url "bookdelete" book.id %}">Delete</a>
+                    </td>
+                </tr>
+                {%endfor%}
+            </table>
+        </body>
+        </html>
